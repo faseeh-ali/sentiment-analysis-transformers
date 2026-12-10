@@ -118,6 +118,25 @@ The final model was evaluated on the independent test set containing 25,000 IMDb
 
 The model achieved balanced classification performance across both sentiment classes.
 
+
+## 📸 Project Screenshots
+
+### 1. Streamlit Application
+
+![Application Interface](screenshots/app_interface.png)
+
+### 2. Positive Sentiment Prediction
+
+![Positive Sentiment Prediction](screenshots/positive_prediction.png)
+
+### 3. Negative Sentiment Prediction
+
+![Negative Sentiment Prediction](screenshots/negative_prediction.png)
+
+### 4. Model Evaluation - Confusion Matrix
+
+![DistilBERT Confusion Matrix](screenshots/confusion_matrix.png)
+
 ## Streamlit Application
 
 The trained model is integrated into an interactive Streamlit application.
