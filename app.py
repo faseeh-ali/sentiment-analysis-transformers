@@ -43,17 +43,23 @@ if st.button("Analyze Sentiment", type="primary", use_container_width=True):
         st.warning("Please enter a movie review first.")
 
     else:
-        inputs = tokenizer(
-            review,
-            return_tensors="pt",
-            truncation=True,
-            max_length=512
-        )
+       inputs = tokenizer(
+        review,
+        return_tensors="pt",
+        truncation=True,
+        max_length=512,
+        return_token_type_ids=False
+    )
 
-        with torch.no_grad():
-            outputs = model(**inputs)
-            probabilities = F.softmax(outputs.logits, dim=-1)[0]
+# Pass only inputs supported by DistilBERT
+inputs = {
+        "input_ids": inputs["input_ids"],
+        "attention_mask": inputs["attention_mask"]
+}
 
+with torch.inference_mode():
+    outputs = model(**inputs)
+    probabilities = F.softmax(outputs.logits, dim=-1)[0]
         predicted_id = int(torch.argmax(probabilities).item())
         confidence = float(probabilities[predicted_id].item())
 
